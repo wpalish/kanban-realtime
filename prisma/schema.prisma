@@ -1,0 +1,5 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql" url = env("DATABASE_URL") }
+model Board { id String @id @default(cuid()) title String columns Column[] createdAt DateTime @default(now()) }
+model Column { id String @id @default(cuid()) title String order Int board Board @relation(fields: [boardId], references: [id]) boardId String tasks Task[] }
+model Task { id String @id @default(cuid()) title String description String? priority String @default("medium") assignee String? order Int column Column @relation(fields: [columnId], references: [id]) columnId String createdAt DateTime @default(now()) }
